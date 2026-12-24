@@ -1,7 +1,7 @@
 // 本地预览/自测服务器（Node 18+，无第三方依赖）：
 //   node growth/tools/mock_server.mjs [--port 8787]
-// 模拟 EdgeOne Pages 静态站点 + /api/* Functions + KV（JSON 文件持久化到 growth/.local_kv.json）。
-// 仅用于本地开发验证；生产以 EdgeOne Pages 为准。
+// 模拟 Pages 静态站点 + /api/* Functions + KV（JSON 文件持久化到 growth/.local_kv.json）。
+// 仅用于本地开发验证；生产以 Cloudflare Pages 为准（/api/exe 代理在线上由 CDN 提供）。
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";

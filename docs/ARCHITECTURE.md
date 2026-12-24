@@ -361,7 +361,7 @@ scripts/install_misans.py   从官方下载 MiSans 并安装到当前用户（�
 
 ## 14. 第七阶段：三创赛官网 + 下载/安装/活跃统计（2026-12-24 追加，v1.2.0）
 
-### 14.1 目标与选型
+### 14.1 目标与初始选型（EdgeOne；最终改为 Cloudflare，见 14.5）
 
 用户参加三创赛（校赛，1 个月内），需要真实、可公开核验的**下载量、安装量、独立用户、活跃与渠道来源**。
 实测本机网络：github.com 可访问，但 GitHub Pages / GitHub Release 资源 / workers.dev / vercel.app 均超时；
@@ -401,3 +401,21 @@ gitee.com、腾讯云、EdgeOne（`*.edgeone.site`）可访问。因此：
   `--telemetry-check` 在内嵌 `landing_url` 时 `configured=true`（修复 analytics.json BOM 读取）；
 - 本地预览：`growth/tools/mock_server.mjs` + headless Edge 截图（桌面/手机）；官网文案/看板/隐私页见 `site/`；
   部署与运营手册见 `growth/README.md` 与 `docs/三创赛数据统计与宣传方案.md`。
+
+### 14.5 最终部署：Cloudflare Pages（2026-12-25 切换）
+
+EdgeOne 试用版虽然完成了 `kv_bound`/`/api/stats`/下载跳转本地验证，但在中国大陆网络下存在两个硬限制：
+（1）免费版单文件 25MiB，内嵌 MiSans 的 exe 42.7MB 无法随站点上传（APK 8MB 成功）；
+（2）默认项目域名在中国大陆网络必须用 3 小时有效的预览链接（否则 401），稳定访问需自定义域名 + ICP 备案。
+参赛周期内改用 **Cloudflare Pages**：
+
+- 静态站点 `site/` → Cloudflare Pages 项目 `chaoxing-countdown` → <https://chaoxing-countdown.pages.dev>（无需域名/备案，`*.pages.dev` 在本机网络可访问）；
+- 统计函数 `functions/api/*.js` → Cloudflare Pages Functions；KV 命名空间 `chaoxing-stats`，绑定变量 `my_kv`；`STATS_SALT` 写入项目变量；
+- Windows exe 仍存于 GitHub 公开仓库（`site/downloads/chaoxing-countdown-win64.exe`），`/api/dl` 计数后 302 到 `/api/exe`，由 `functions/api/exe.js` 从 GitHub raw **流式代理**（固定到 commit，避免 raw 缓存旧包）；APK 8MB 仍随站点；
+- 兼容改动：`_lib.js` 同时支持 EdgeOne KV 的 `{key}/complete` 与 Cloudflare KV 的 `{name}/list_complete`；客户端 IP 优先 `CF-Connecting-IP`；`WIN_DOWNLOAD_URL` 环境变量覆盖下载目标；
+- 部署：`scripts/build_cf_bundle.py` 生成 `cf/`（忽略）+ Wrangler 4.158.0 `wrangler pages deploy`；不使用自建服务器；
+- 验证：Python 197 项测试、Node 10 项测试（新增 Cloudflare KV 分页、`WIN_DOWNLOAD_URL`、`CF-Connecting-IP` 用例）；
+  `/api/health` 显示 `kv_bound:true`、`custom_salt:true`；`/api/exe` 下载 SHA256 与 `config.js` 一致；最终 exe 首启同意弹窗 → 生产安装/活跃 +1；测试数据已清空；
+- 安全：使用项目专用 User API Token（`cfut_…`）进行部署，Global API Key 只用于创建该 Token；本地凭证全部 `.gitignore`；建议赛后在控制台轮换/删除。
+
+EdgeOne 相关代码与部署脚本保留作备用方案，不再作为主方案。

@@ -74,7 +74,7 @@
     </div>
     <div class="kpi">
       <div class="lab">数据来源</div>
-      <div class="val" style="font-size:20px;letter-spacing:0;line-height:1.5">EdgeOne Pages KV</div>
+      <div class="val" style="font-size:20px;letter-spacing:0;line-height:1.5">Cloudflare KV</div>
       <div class="sub">公开接口 <a href="/api/stats">/api/stats</a> · 缓存 25 秒</div>
     </div>
   </section>
@@ -131,7 +131,7 @@
       <li><b>下载量</b>：按「IP + User-Agent + 平台 + 渠道 + 日期」做加盐哈希去重；同一设备同一天重复点击只计 1 次。校园网/宿舍多人共用出口 IP 时可能被合并，因此是偏保守的估计；「下载请求数」另行展示，便于对照。</li>
       <li><b>安装量</b>：来自客户端首次启动的匿名上报（随机安装 ID，服务端只保存加盐哈希）；卸载重装或手动清除本地数据会生成新 ID，可能重复计数。Windows 版首次启动会弹一次匿名统计说明并默认开启，可在设置中关闭；Android 版由客户端实现方按同一接口上报。</li>
       <li><b>活跃</b>：每安装每天最多上报一次；用于观察真实使用而不是只看下载。</li>
-      <li><b>完整性</b>：统计服务为腾讯云 EdgeOne Pages Functions + KV（最终一致，最多约 60 秒同步）；网络异常、离线使用或用户关闭统计时不会计入。我们不会事后修改历史数字；如发现异常流量会在项目书中说明。</li>
+      <li><b>完整性</b>：统计服务为 Cloudflare Pages Functions + KV（最终一致，最多约 60 秒同步）；网络异常、离线使用或用户关闭统计时不会计入。我们不会事后修改历史数字；如发现异常流量会在项目书中说明。</li>
       <li><b>可核验</b>：本页所有数字来自 <a href="/api/stats?fresh=1" target="_blank" rel="noopener">/api/stats</a>；源码（含统计逻辑与测试）在 GitHub 仓库公开。</li>
     </ul>
     <div class="banner" style="margin-top:16px">
@@ -144,7 +144,7 @@
   <div class="wrap foot">
     <div>
       <div><b>作业倒计时</b> · 公开数据看板（三创赛参赛项目展示）</div>
-      <div style="margin-top:6px">统计服务：腾讯云 EdgeOne Pages + KV · 源码公开 · 口径透明</div>
+      <div style="margin-top:6px">统计服务：Cloudflare Pages Functions + KV · 源码公开 · 口径透明</div>
     </div>
     <div class="links">
       <a href="index.html">首页</a>

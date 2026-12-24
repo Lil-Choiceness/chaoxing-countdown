@@ -317,7 +317,7 @@
         </details>
         <details>
           <summary>数据看板上的数字怎么统计？会不会重复/造假？</summary>
-          <div class="a">下载量按「IP+UA+平台+渠道+日期」去重；安装量按匿名安装 ID 去重，活跃按天去重；访问人数按 IP+UA+渠道+日去重。原始数据存于 EdgeOne Pages KV，聚合接口 <code>/api/stats</code> 公开可查；代码同样开源。我们不做任何刷量，也欢迎用公开接口自行复核。校园网多人共用出口 IP 时，去重口径可能偏保守。</div>
+          <div class="a">下载量按「IP+UA+平台+渠道+日期」去重；安装量按匿名安装 ID 去重，活跃按天去重；访问人数按 IP+UA+渠道+日去重。原始数据存于 Cloudflare KV，聚合接口 <code>/api/stats</code> 公开可查；代码同样开源。我们不做任何刷量，也欢迎用公开接口自行复核。校园网多人共用出口 IP 时，去重口径可能偏保守。</div>
         </details>
         <details>
           <summary>如何关闭匿名统计 / 卸载软件？</summary>
@@ -337,7 +337,7 @@
     <div>
       <div><b>作业倒计时</b> · 学习通未交作业截止提醒（三创赛参赛项目展示）</div>
       <div style="margin-top:6px" data-team-line></div>
-      <div style="margin-top:6px">统计由腾讯云 EdgeOne Pages + KV 提供；数据为真实运行统计，可公开核验。</div>
+      <div style="margin-top:6px">统计由 Cloudflare Pages Functions + KV 提供；Windows 安装包存于 GitHub 公开仓库并由 Cloudflare 代理下载；数据为真实运行统计，可公开核验。</div>
     </div>
     <div class="links">
       <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown" data-link="repo" target="_blank" rel="noopener">GitHub 源码</a>

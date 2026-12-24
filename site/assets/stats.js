@@ -36,7 +36,7 @@
         var d = res.body;
         if (!res.ok || !d || d.ok === false || !d.totals) {
           var hint = d && d.error === "kv_not_bound"
-            ? "统计存储尚未绑定：请在 EdgeOne Pages 项目中绑定 KV（变量名 my_kv）后刷新。"
+            ? "统计存储尚未绑定：请在 Cloudflare Pages 项目绑定 KV（变量名 my_kv）后刷新。"
             : "数据加载失败，请稍后重试。";
           throw new Error(hint);
         }

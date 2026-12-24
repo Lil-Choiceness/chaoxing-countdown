@@ -74,7 +74,7 @@
 
   <h2>5. 数据存储与安全</h2>
   <ul>
-    <li>统计事件存储于 <b>腾讯云 EdgeOne Pages KV</b>（国内节点），由本项目团队管理；我们只访问聚合数据与必要的排障信息。</li>
+    <li>统计事件存储于 <b>Cloudflare KV</b>（Cloudflare 全球边缘网络；本项目的 KV 命名空间为 <code>chaoxing-stats</code>），由本项目团队管理；我们只访问聚合数据与必要的排障信息。</li>
     <li>统计接口（<code>/api/telemetry</code>、<code>/api/dl</code>、<code>/api/pageview</code>）均通过 HTTPS 传输；安装 ID 与去重信息使用加盐哈希，盐值保存在服务端环境变量。</li>
     <li>任何公开统计页面（如 <a href="stats.html">数据看板</a>）只展示聚合数字（总数、按日、按平台、按渠道），不展示单个安装 ID 或单个访客信息。</li>
     <li>由于匿名统计机制，我们无法根据安装 ID 反查具体个人，也无法响应「删除某个匿名计数」的请求；如需停止上报，请在客户端关闭统计并卸载。</li>
@@ -82,7 +82,8 @@
 
   <h2>6. 第三方</h2>
   <ul>
-    <li><b>腾讯云 EdgeOne Pages + KV</b>：站点托管与统计存储服务提供方，受腾讯云服务协议约束；</li>
+    <li><b>Cloudflare Pages + KV</b>：站点托管、统计函数与统计存储服务提供方，受 Cloudflare 服务条款约束；</li>
+<li><b>GitHub</b>：源码、文档与 Windows 安装包托管方；安装包下载由 Cloudflare 从 GitHub 公开仓库读取后转发，用户的 IP 不会直接提交给 GitHub；</li>
     <li><b>GitHub</b>：开源代码、项目说明与问题反馈（Issues）托管平台；访问 GitHub 受 GitHub 隐私政策约束；</li>
     <li><b>学习通（超星）</b>：本软件通过其公开网页接口读取你账号下的作业信息；登录与使用同时受学习通平台规则约束，请遵守平台使用条款。</li>
     <li>本项目未集成任何第三方广告 SDK 或统计 SDK；Windows 客户端仅调用本项目的统计接口（可在设置中关闭）。</li>

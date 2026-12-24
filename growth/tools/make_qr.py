@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""生成渠道二维码与链接清单（部署拿到 EdgeOne 域名后运行）。
+"""生成渠道二维码与链接清单（部署后运行；当前线上 https://chaoxing-countdown.pages.dev）。
 
 用法：
-    .\\.venv\\Scripts\\python.exe growth\\tools\\make_qr.py --base https://xxxx.edgeone.site --out growth\\qr
+    .\\.venv\\Scripts\\python.exe growth\\tools\\make_qr.py --base https://chaoxing-countdown.pages.dev --out growth\\qr
 
 依赖：pip install "qrcode[pil]"（仅本工具需要；运行时/构建不需要）
 """
@@ -30,7 +30,7 @@ CHANNELS = [
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成作业倒计时渠道二维码")
-    parser.add_argument("--base", required=True, help="落地页地址，如 https://xxxx.edgeone.site")
+    parser.add_argument("--base", required=True, help="落地页地址，如 https://chaoxing-countdown.pages.dev")
     parser.add_argument("--out", default="growth/qr", help="输出目录（默认 growth/qr）")
     parser.add_argument("--channels", default="", help="逗号分隔的渠道名；留空=全部默认渠道")
     args = parser.parse_args()

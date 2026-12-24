@@ -1,8 +1,9 @@
 // 本地单元测试（Node 22，无依赖）：node --test growth/tools/test_analytics.mjs
-// 覆盖 EdgeOne Pages Functions 的统计口径：下载去重、安装去重、活跃、访问、聚合、KV 绑定缺失、缓存、分页。
+// 覆盖统计口径：下载去重、安装去重、活跃、访问、聚合、KV 绑定缺失、缓存、分页；
+// 同时验证 Cloudflare KV 的 {name}/list_complete 返回形态、CF-Connecting-IP 与 WIN_DOWNLOAD_URL 覆盖。
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dateKey, lastNDates, isoDate } from "../../functions/api/_lib.js";
+import { dateKey, lastNDates, isoDate, downloadTarget, clientIp } from "../../functions/api/_lib.js";
 import * as dlMod from "../../functions/api/dl.js";
 import * as telemetryMod from "../../functions/api/telemetry.js";
 import * as pageviewMod from "../../functions/api/pageview.js";
@@ -270,4 +271,46 @@ test("salt: 不同盐值 → 不同的安装哈希键", async () => {
   const k1 = [...kv1.m.keys()].find((k) => k.startsWith("i_"));
   const k2 = [...kv2.m.keys()].find((k) => k.startsWith("i_"));
   assert.ok(k1 && k2 && k1 !== k2);
+});
+
+test("Cloudflare KV 兼容：list 返回 {name} + list_complete + cursor 时统计完整", async () => {
+  class CfKV extends MemKV {
+    async list({ prefix = "", cursor = "", limit = 256 } = {}) {
+      this.listCalls += 1;
+      const keys = [...this.m.keys()].filter((k) => k.startsWith(prefix)).sort();
+      const start = cursor ? keys.findIndex((k) => k >= cursor) : 0;
+      const idx = start < 0 ? keys.length : start;
+      const lim = Math.max(1, Math.min(3, Number(limit) || 3)); // 故意小页，强制翻页
+      const slice = keys.slice(idx, idx + lim);
+      const next = idx + slice.length < keys.length ? keys[idx + slice.length] : null;
+      return {
+        keys: slice.map((name) => ({ name })),
+        list_complete: next === null,
+        cursor: next || undefined,
+      };
+    }
+  }
+  const kv = new CfKV();
+  for (let i = 0; i < 6; i += 1) {
+    await kv.put(`d_20261225_win_direct_${String(i).padStart(16, "a")}`, "1");
+  }
+  await telemetry(kv, { event: "install", id: ID_C, platform: "windows", v: "1.2.0", ch: "cf" });
+  const r = await stats(kv, "?fresh=1");
+  assert.equal(r.status, 200);
+  assert.equal(r.body.totals.downloads.unique, 6, "应翻页读全 Cloudflare KV 的 {name} keys");
+  assert.equal(r.body.totals.installs.total, 1);
+  assert.ok(kv.listCalls >= 2, "应发生翻页");
+});
+
+test("下载目标覆盖与 Cloudflare 客户端 IP", async () => {
+  const kv = new MemKV();
+  const ctx = makeCtx(kv, { url: `${BASE}/api/dl?platform=windows&ch=cf` });
+  ctx.env.WIN_DOWNLOAD_URL = "/api/exe";
+  const res = await dlMod.onRequest(ctx);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), "/api/exe", "WIN_DOWNLOAD_URL 覆盖后跳代理");
+  assert.equal(downloadTarget("win", { WIN_DOWNLOAD_URL: "https://example.com/a.exe" }), "https://example.com/a.exe");
+  assert.equal(downloadTarget("win", {}), "/downloads/chaoxing-countdown-win64.exe");
+  const req = new Request(BASE, { headers: { "cf-connecting-ip": "203.0.113.9", "x-forwarded-for": "10.0.0.1" } });
+  assert.equal(clientIp(req), "203.0.113.9");
 });

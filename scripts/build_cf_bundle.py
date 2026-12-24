@@ -45,6 +45,11 @@ def main() -> int:
     ap.add_argument("--kv-id", default="", help="KV 命名空间 ID（wrangler kv namespace create 得到）")
     ap.add_argument("--salt", default="", help="可选：写入 [vars] 的 STATS_SALT（默认留空，用 secret 设置）")
     ap.add_argument("--win-url", default="/api/exe", help="Windows 下载目标（默认走流式代理）")
+    ap.add_argument(
+        "--win-exe-url",
+        default="",
+        help="GitHub raw 上游 exe 地址（建议用 commit SHA 固定；缺省读取 .cf_exe_url，再缺省用 main）",
+    )
     args = ap.parse_args()
 
     _force_rmtree(OUT)
@@ -62,6 +67,11 @@ def main() -> int:
     shutil.copytree(FUNCTIONS, OUT / "functions")
 
     kv_id = args.kv_id or KV_PLACEHOLDER
+    win_exe_url = args.win_exe_url.strip()
+    if not win_exe_url:
+        ref_file = ROOT / ".cf_exe_url"
+        if ref_file.exists():
+            win_exe_url = ref_file.read_text(encoding="ascii").strip()
     toml = f"""# 由 scripts/build_cf_bundle.py 生成；cf/ 已 .gitignore。
 name = "{args.name}"
 compatibility_date = "2026-12-01"
@@ -74,6 +84,8 @@ id = "{kv_id}"
 [vars]
 WIN_DOWNLOAD_URL = "{args.win_url}"
 """
+    if win_exe_url:
+        toml += f"WIN_EXE_URL = {json.dumps(win_exe_url)}\n"
     if args.salt:
         toml += f'STATS_SALT = {json.dumps(args.salt)}\n'
     (OUT / "wrangler.toml").write_text(toml, encoding="utf-8")

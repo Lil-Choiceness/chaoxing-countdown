@@ -10,9 +10,9 @@
 
 1. 把同目录的 `Telemetry.kt` 复制到 Android 工程：
    `app/src/main/java/com/sunaolong/chaoxingcountdown/telemetry/Telemetry.kt`
-2. 把文件里的 `ENDPOINT` 替换为部署后的地址，例如：
-   `https://xxxx.edgeone.site/api/telemetry`
-   （域名由 EdgeOne Pages 部署后得到；与 Windows 客户端、落地页统计使用同一个 KV。）
+2. 把文件里的 `ENDPOINT` 替换为当前线上地址：
+   `https://chaoxing-countdown.pages.dev/api/telemetry`
+   （与 Windows 客户端、落地页统计使用同一个 Cloudflare KV。）
 3. 首次启动的隐私同意（建议放在现有引导/设置里，或复用下面的弹窗方案）：
    - 用户点「同意并开启」后：`Telemetry.setConsent(context, true)`；
    - 用户点「暂不开启」后：`Telemetry.setConsent(context, false)`。

@@ -857,8 +857,9 @@ P0-P4 实施计划、验收清单、风险与权限/签名说明，以及可直�
 
 ## 三创赛 · 官网、下载量与匿名统计（v1.2.0 新增）
 
-- **落地页/官网 + 数据看板**：`site/`（`index.html`、`stats.html`、`privacy.html`）；EdgeOne Pages Functions 在 `functions/api/`（下载计数、匿名安装/活跃、访问、公开聚合 `/api/stats`）。
-- **部署与操作**：见 **[growth/README.md](growth/README.md)**（GitHub → EdgeOne Pages 导入 → KV 绑定 `my_kv` → 更新域名/重打包 → 上传 exe/APK → 渠道二维码 → 验收/排障）。
+- **落地页/官网 + 数据看板**：`site/`（`index.html`、`stats.html`、`privacy.html`）；Cloudflare Pages Functions 在 `functions/api/`（下载计数、匿名安装/活跃、访问、公开聚合 `/api/stats`、Windows exe 流式代理 `/api/exe`）。
+- **当前线上**：<https://chaoxing-countdown.pages.dev>（Cloudflare Pages + KV `chaoxing-stats`，绑定名 `my_kv`；数据从 0 开始）。
+- **部署与操作**：见 **[growth/README.md](growth/README.md)**（Cloudflare Pages 部署/更新 → 统计口径 → 更新 exe/APK → 渠道二维码 → 验收/排障；EdgeOne 旧方案保留为备用）。
 - **比赛材料与推广执行**：见 **[docs/三创赛数据统计与宣传方案.md](docs/三创赛数据统计与宣传方案.md)**（指标口径、四周计划、项目书/PPT 数据页模板、答辩 Q&A、合规红线）。
 - **客户端匿名统计**：`core/telemetry.py` + `ui/consent_dialog.py`；首次启动弹一次说明，默认开启、可关闭（设置 → 其他 → 匿名使用统计）；只发随机安装 ID / 版本 / 平台 / install 与每日 active 事件，不含学习数据；服务端只存加盐哈希。
 - **Android**：现有 APK 0.2.0 计入下载量；安装/活跃需按 `growth/android/INTEGRATION.md` 接入 `Telemetry.kt` 后重打 APK。
