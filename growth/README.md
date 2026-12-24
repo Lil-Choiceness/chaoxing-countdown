@@ -232,6 +232,35 @@ node growth\tools\mock_server.mjs --port 8787
 - EdgeOne 部署后的域名（我用它更新 `assets/analytics.json`、重新构建带统计地址的 exe、生成渠道二维码、更新 `config.js` 的 SHA256/大小）
 - 反馈渠道（GitHub Issues 已默认；如需 QQ 群/邮箱可加）
 
+## 8.1 备用方案：EdgeOne CLI + API Token 直传（GitHub 导入弹窗失败时）
+
+GitHub 导入依赖 EdgeOne 控制台的 OAuth 弹窗（`edgeone.cloud.tencent.com/pages/git/auth` 回调页通过
+`window.opener.postMessage` 通知父页面）；如果弹窗被拦截/被当成普通标签页打开，页面会停在 `Installed`，
+此时改用 **EdgeOne Makers CLI 直传**，不经过 GitHub 导入弹窗：
+
+```powershell
+# 1) 组装直传目录（site 静态文件 + functions/ 统计函数 + package.json + 精简 edgeone.json）
+.\.venv\Scripts\python.exe scripts\build_deploy_bundle.py
+
+# 2) 用 API Token 部署（本机已有便携 Node 与 EdgeOne CLI：.tools\eo-cli，均不入库）
+$nodeDir = "C:\Users\19683\AppData\Local\Temp\node_portable\node-v22.11.0-win-x64"
+$env:PATH = "$nodeDir;D:\chaoxing\.tools\eo-cli\node_modules\.bin;$env:PATH"
+edgeone.cmd makers deploy "D:\chaoxing\deploy" -n chaoxing-countdown -t <API Token> -a chinese-mainland --json
+```
+
+- **API Token 获取**：登录腾讯云控制台 → 打开 <https://console.cloud.tencent.com/edgeone/pages?tab=settings>
+  （或 EdgeOne Makers 控制台 → API Token 标签）→ **Create API Token / 创建 API Token** → 填用途（如
+  `chaoxing-deploy`）、选较短有效期 → 提交 → 复制 Token（只显示一次）。**Token 只用于本次部署，不要提交到仓库；
+  用完可在控制台删除/吊销。**
+- `-n`：项目名（不存在会自动创建；若提示重名换一个，如 `chaoxing-countdown-site`）。
+- `-a chinese-mainland`：中国站账号/Token 用这个；如果 Token 来自国际站（edgeone.ai）用 `-a global`。
+- 部署成功后会输出访问域名（形如 `https://xxxx.edgeone.site`）；把域名发我即可继续更新 `assets/analytics.json`、
+  重打 exe 等（后续更新只需重新运行上面两条命令；若改了 `site/`/`functions/` 先重新执行步骤 1）。
+- **KV 绑定仍需在控制台完成**：部署后到项目 → KV 存储 → 开通/创建命名空间（如 `chaoxing_stats`）→ 绑定项目，
+  变量名填 `my_kv`。CLI 只负责上传静态文件与函数；绑定 KV 后访问 `域名/api/health` 应为 `kv_bound:true`。
+- 直传项目的类型是「直接上传」，与 GitHub 导入项目互斥；后续如果想让 GitHub 推送自动部署，可在控制台重新用
+  Git 导入方式建项目（或继续用 CLI 直传）。
+
 ## 9. 相关文件
 
 - 客户端统计代码：`core/telemetry.py`、`ui/consent_dialog.py`、`tests/test_telemetry.py`

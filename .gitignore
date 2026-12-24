@@ -40,3 +40,8 @@ career-plan-2026/
 启动作业倒计时.bat
 启动作业倒计时.vbs
 
+
+deploy/
+
+.deploy_token
+
