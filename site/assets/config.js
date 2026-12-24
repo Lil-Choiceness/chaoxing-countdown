@@ -6,8 +6,8 @@ window.SITE_CONFIG = {
   team: "",
   school: "",
   // 公共仓库地址（公开可核验）
-  repoUrl: "https://github.com/YOUR_GITHUB/chaoxing-countdown",
-  issuesUrl: "https://github.com/YOUR_GITHUB/chaoxing-countdown/issues",
+  repoUrl: "https://github.com/Lil-Choiceness/chaoxing-countdown",
+  issuesUrl: "https://github.com/Lil-Choiceness/chaoxing-countdown/issues",
   // 下载文件信息（发新版时更新；文件名保持不变，/api/dl 会 302 到固定路径）
   windows: {
     version: "1.2.0",
