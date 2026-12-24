@@ -105,6 +105,12 @@
         setStat("active_7d", fmt(t.active.last7));
         var upd = document.querySelector("[data-updated]");
         if (upd) upd.textContent = "数据更新于 " + (d.generated_at_cn || "—") + "（北京时间）";
+        var note = document.querySelector("[data-stats-note]");
+        if (note) {
+          note.innerHTML =
+            "实时数据已更新（" + (d.generated_at_cn || "—") + "，北京时间）；全部口径与原始 JSON 见 " +
+            '<a href="stats.html">数据看板</a>，数据可公开核验。';
+        }
       })
       .catch(function () {
         document.querySelectorAll("[data-stat]").forEach(function (el) {
