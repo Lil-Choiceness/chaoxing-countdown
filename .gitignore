@@ -1,0 +1,42 @@
+# ---- 敏感/本机数据（绝对不要提交）----
+.venv/
+data/
+*.log
+.env
+.env.*
+# 旧构建产物与交接包（下载文件在 site/downloads/ 里单独跟踪）
+dist/
+build/
+交接-*.zip
+*.exe
+*.apk
+!site/downloads/*.exe
+!site/downloads/*.apk
+# ---- Python / Node 缓存 ----
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+node_modules/
+# ---- 本地测试与临时文件 ----
+growth/.local_kv.json
+growth/qr/
+shots/_*.png
+shots/site_home.png
+shots/site_stats.png
+shots/site_privacy.png
+shots/consent_dialog.png
+shots/settings_telemetry.png
+font_check.txt
+telemetry_check.txt
+.DS_Store
+Thumbs.db
+
+.tools/
+
+
+# 与本项目无关的个人资料/本地启动器
+career-plan-2026/
+启动作业倒计时.bat
+启动作业倒计时.vbs
+

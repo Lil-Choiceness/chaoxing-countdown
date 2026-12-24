@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据看板 · 作业倒计时</title>
+<meta name="description" content="作业倒计时公开数据看板：下载量、安装量、活跃用户、渠道来源与 14 天趋势；统计口径公开，原始 JSON 可核验。">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/site.css?v=20261224">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/app-icon.png" alt="作业倒计时">
+      <span>作业倒计时<small>OPEN DATA</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="index.html#features">功能</a>
+      <a href="index.html#download">下载</a>
+      <a href="stats.html">数据看板</a>
+      <a href="privacy.html">隐私</a>
+      <a class="nav-cta" href="index.html#download">立即下载</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dash-head">
+    <span class="eyebrow"><i></i> 公开、可核验、实时更新</span>
+    <h1>数据看板</h1>
+    <p class="lead">
+      这里展示「作业倒计时」的真实下载、安装与使用数据。所有数字由公开的统计接口实时聚合，
+      原始 JSON 可随时打开核对；代码与统计口径均开源。我们不做刷量、不买量。
+    </p>
+    <div class="dash-tools">
+      <button class="btn ghost small" type="button" id="btnRefresh">刷新数据</button>
+      <button class="btn ghost small" type="button" id="btnCsv">导出 CSV</button>
+      <a class="btn ghost small" id="rawJson" href="/api/stats?fresh=1" target="_blank" rel="noopener">查看原始 JSON</a>
+      <a class="btn ghost small" href="index.html">返回首页</a>
+      <span class="micro" id="updatedAt" style="margin-left:6px">数据加载中…</span>
+    </div>
+    <div class="err-box" id="errBox"></div>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpis" aria-label="核心指标">
+    <div class="kpi accent">
+      <div class="lab">累计下载量（按日去重）</div>
+      <div class="val" id="kpiDl">—</div>
+      <div class="sub" id="kpiDlSub">加载中…</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">下载请求数（参考，含重复点击）</div>
+      <div class="val" id="kpiDlReq">—</div>
+      <div class="sub">每次访问下载接口计 1 次；用于观察真实请求规模</div>
+    </div>
+    <div class="kpi accent">
+      <div class="lab">安装量（独立安装用户）</div>
+      <div class="val" id="kpiInstall">—</div>
+      <div class="sub" id="kpiInstallSub">加载中…</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">今日活跃</div>
+      <div class="val" id="kpiActiveToday">—</div>
+      <div class="sub" id="kpiActiveSub">加载中…</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">落地页访问人数（按日去重）</div>
+      <div class="val" id="kpiPv">—</div>
+      <div class="sub" id="kpiPvSub">加载中…</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">数据来源</div>
+      <div class="val" style="font-size:20px;letter-spacing:0;line-height:1.5">EdgeOne Pages KV</div>
+      <div class="sub">公开接口 <a href="/api/stats">/api/stats</a> · 缓存 25 秒</div>
+    </div>
+  </section>
+
+  <!-- 趋势 -->
+  <section class="panel" style="margin-top:16px">
+    <h2>最近 14 天趋势</h2>
+    <p class="p-sub">按北京时间自然日；下载量为按日去重后的独立下载；安装量按首次启动上报；活跃为当日启动过的独立安装数。</p>
+    <div class="chart-wrap">
+      <svg id="trendChart" viewBox="0 0 840 280" role="img" aria-label="最近 14 天下载、安装、活跃趋势图"></svg>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <h2>平台分布</h2>
+      <p class="p-sub">Windows 桌面端 vs Android 客户端</p>
+      <div style="margin:8px 0 2px;font-size:12px;color:var(--muted)">下载量（按日去重）</div>
+      <div id="dlBars"></div>
+      <div style="margin:16px 0 2px;font-size:12px;color:var(--muted)">安装量（独立安装）</div>
+      <div id="installBars"></div>
+      <div style="margin:16px 0 2px;font-size:12px;color:var(--muted)">今日活跃</div>
+      <div id="activeBars"></div>
+    </section>
+
+    <section class="panel">
+      <h2>版本分布</h2>
+      <p class="p-sub">按安装时上报的版本号统计</p>
+      <table class="tbl" id="versionTable"></table>
+      <div style="margin-top:18px">
+        <h2 style="font-size:15px">快速说明</h2>
+        <ul class="defs">
+          <li><b>下载量</b>：访问 <code>/api/dl</code> 并成功跳转下载的人数（同 IP+UA+平台+渠道 同一天只计 1 次）。</li>
+          <li><b>安装量</b>：软件首次启动且用户同意匿名统计后，生成随机安装 ID 并上报；同一 ID 只计 1 次安装。</li>
+          <li><b>活跃</b>：每天启动过软件并上报的独立安装 ID；7 日 / 30 日为区间内去重。</li>
+          <li><b>不收集</b>：学习通账号密码、cookie、课程/作业内容、姓名、学号、手机号、位置、通讯录、剪贴板。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <h2>渠道来源</h2>
+    <p class="p-sub">通过落地页链接参数 <code>?ch=渠道名</code> 区分（例如微信群、QQ 群、校园推广、海报二维码）。点击下载时会把渠道一并计入下载量。</p>
+    <table class="tbl" id="channelTable"></table>
+    <p class="notice">没有渠道参数的访问记为「直接访问」。渠道名仅用于推广效果分析，不含个人信息。</p>
+  </section>
+
+  <section class="panel" style="margin-top:14px">
+    <h2>统计口径与数据质量说明</h2>
+    <ul class="defs">
+      <li><b>时间口径</b>：全部按北京时间（Asia/Shanghai）自然日；数据每 25 秒最多缓存一次，看板每 60 秒自动刷新。</li>
+      <li><b>下载量</b>：按「IP + User-Agent + 平台 + 渠道 + 日期」做加盐哈希去重；同一设备同一天重复点击只计 1 次。校园网/宿舍多人共用出口 IP 时可能被合并，因此是偏保守的估计；「下载请求数」另行展示，便于对照。</li>
+      <li><b>安装量</b>：来自客户端首次启动的匿名上报（随机安装 ID，服务端只保存加盐哈希）；卸载重装或手动清除本地数据会生成新 ID，可能重复计数。Windows 版首次启动会弹一次匿名统计说明并默认开启，可在设置中关闭；Android 版由客户端实现方按同一接口上报。</li>
+      <li><b>活跃</b>：每安装每天最多上报一次；用于观察真实使用而不是只看下载。</li>
+      <li><b>完整性</b>：统计服务为腾讯云 EdgeOne Pages Functions + KV（最终一致，最多约 60 秒同步）；网络异常、离线使用或用户关闭统计时不会计入。我们不会事后修改历史数字；如发现异常流量会在项目书中说明。</li>
+      <li><b>可核验</b>：本页所有数字来自 <a href="/api/stats?fresh=1" target="_blank" rel="noopener">/api/stats</a>；源码（含统计逻辑与测试）在 GitHub 仓库公开。</li>
+    </ul>
+    <div class="banner" style="margin-top:16px">
+      数据仅用于项目改进、学术/竞赛展示与用户沟通，不用于广告画像或出售。关闭统计的完整说明见 <a href="privacy.html">隐私说明</a>。
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div><b>作业倒计时</b> · 公开数据看板（三创赛参赛项目展示）</div>
+      <div style="margin-top:6px">统计服务：腾讯云 EdgeOne Pages + KV · 源码公开 · 口径透明</div>
+    </div>
+    <div class="links">
+      <a href="index.html">首页</a>
+      <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown" data-link="repo" target="_blank" rel="noopener">GitHub 源码</a>
+      <a href="privacy.html">隐私说明</a>
+      <a href="/api/health" target="_blank" rel="noopener">服务状态</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=20261224"></script>
+<script>
+  // 让页脚的仓库链接也走配置
+  document.querySelectorAll("[data-link]").forEach(function (el) {
+    var k = el.getAttribute("data-link");
+    if (k === "repo" && window.SITE_CONFIG && window.SITE_CONFIG.repoUrl) el.href = window.SITE_CONFIG.repoUrl;
+    if (k === "issues" && window.SITE_CONFIG && window.SITE_CONFIG.issuesUrl) el.href = window.SITE_CONFIG.issuesUrl;
+  });
+</script>
+<script src="assets/stats.js?v=20261224"></script>
+</body>
+</html>

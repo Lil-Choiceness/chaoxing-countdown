@@ -1,0 +1,115 @@
+﻿============================================================
+  作业倒计时 · 第三方说明与许可
+  单文件版 v1.2.0（Windows 64 位）
+============================================================
+
+本程序（作业倒计时桌面小组件）只读取学习通账户数据用于本地提醒，
+不提交作业、不答题、不修改学习通数据，也不提供任何代刷/代考功能。
+
+------------------------------------------------------------
+一、xuexitong-cli（学习通只读客户端）— MIT License
+------------------------------------------------------------
+  本程序包含的 vendor/xuexitong_client.py 复制自开源项目 xuexitong-cli
+  （学习通命令行/MCP 客户端），并以其“只读查询与网页解析”能力访问学习通：
+    · 项目地址: https://github.com/DanMo661/xuexitong-cli
+    · 源文件  : xuexitong_mcp/client.py
+    · 作者    : Wu Jiale
+    · 许可证  : MIT License（全文见下）
+  本项目未修改其网络请求目标与登录协议，仅调用其课程/作业等查询与解析函数。
+
+  MIT License
+
+  Copyright (c) 2026 Wu Jiale
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+------------------------------------------------------------
+二、MiSans 字体（已内置在本程序 exe 中）
+------------------------------------------------------------
+  · 本程序 exe 已内置 MiSans 字体（Regular / Medium / Demibold / Semibold），
+    仅用于本程序界面显示，**不单独分发字体文件**（安装包/目录中没有任何
+    .ttf/.otf 字体文件）。
+  · 程序启动时通过 Windows 的进程私有方式
+    （AddFontResourceExW + FR_PRIVATE）把内置字体注册给自身使用：
+    不写系统字体目录、不写系统字体注册表、不需要管理员权限，
+    程序退出即释放，仅对本程序生效。
+  · MiSans 字体版权归 小米（Xiaomi）所有；MiSans 可免费商用，
+    但须遵守小米官方的 MiSans 许可协议（详见官方页面与许可文本）：
+        https://hyperos.mi.com/font/
+  · 如不同意 MiSans 许可，请勿使用本程序；程序在字体加载失败时会
+    自动回退到系统字体「微软雅黑」，不影响功能。
+
+------------------------------------------------------------
+三、Python 运行时与第三方 Python 库
+------------------------------------------------------------
+  · Python（CPython 3.12）— Python Software Foundation License 2.0
+    本程序的 exe 由 PyInstaller 打包，内嵌了 Python 解释器及其标准库；
+    标准库中的 tkinter/Tcl/Tk 分别遵循 PSF / Tcl/Tk 许可证。
+  · Pillow（PIL）— HPND License（PIL Software License）
+    用于壁纸毛玻璃渲染、截图与图标生成。
+  · requests — Apache License 2.0
+    用于访问学习通只读接口。
+  · pycryptodome — BSD 2-Clause License
+    用于学习通登录参数加密（客户端本地计算）。
+  · pystray — GNU Lesser General Public License v3.0（LGPL-3.0）
+    用于系统托盘图标与托盘菜单；以及其依赖 six（MIT License）。
+  · PyInstaller — GPL-2.0-or-later（其 bootloader 带特殊例外，
+    允许把 Python 程序打包为独立 exe 分发）
+    仅用于构建 exe，不参与程序功能。
+  · 以上组件的许可证全文可在各自官方项目页面查看；
+    本说明仅作归纳，若与官方许可证文本不一致，以官方许可证为准。
+
+------------------------------------------------------------
+四、数据与隐私声明
+------------------------------------------------------------
+  · 本程序只读访问学习通（课程列表、作业列表、作业详情等查询接口），
+    不提交作业、不答题、不修改任何学习通数据。
+  · 登录态（cookie）、设置与缓存仅保存在本机数据目录：
+      - 默认：%LOCALAPPDATA%\ChaoxingCountdown\data
+      - 便携模式：exe 同级 data\（exe 同级已有 data\ 或 portable.txt 时）
+  · 账号密码（若使用密码登录）经 Windows DPAPI 加密后保存；扫码登录不保存密码。
+  · 不会上传账号/密码/cookie/课程/作业/成绩/姓名/学号/壁纸内容到本团队服务器；
+    登录态只保存在本机。
+  · 内置 MiSans 字体只用于界面显示，不联网、不上传任何信息。
+
+------------------------------------------------------------
+五、匿名使用统计与官网
+------------------------------------------------------------
+  · 为统计真实下载/安装/使用情况（用于项目改进与竞赛材料展示），软件会发送
+    少量匿名统计：随机安装 ID、软件版本、平台、首次安装 / 每日活跃事件、
+    渠道（可选）。首次启动会弹窗说明并征求同意；可在 设置 → 其他 →
+    匿名使用统计 随时关闭，关闭后立即停止上报。
+  · 服务端只保存安装 ID 的加盐哈希、下载/访问的当日去重哈希与聚合数字，
+    不保存原始安装 ID、原始 IP；绝不包含学习通账号密码、cookie、课程、作业、
+    成绩、姓名、学号、手机号，也不读取剪贴板/文件。
+  · 官网/下载页、数据看板与隐私说明由腾讯云 EdgeOne Pages 托管，统计存储为
+    EdgeOne Pages KV；相关代码在公开仓库中可审查。具体收集范围与关闭方式以
+    官网隐私说明（/privacy.html）与软件内说明为准。
+
+------------------------------------------------------------
+六、免责声明
+------------------------------------------------------------
+  本程序仅用于个人时间提醒，按“现状”提供，不对因使用或无法使用造成的
+  任何损失承担责任；请遵守学习通平台使用条款，不要用于任何违规用途。
+  学习通接口与页面可能随时变化，程序可能因此暂时无法获取数据或需要更新。
+
+============================================================
+  感谢 xuexitong-cli、Python、Pillow、requests、pycryptodome、
+  pystray、PyInstaller 以及小米 MiSans 字体等开源/免费项目的作者。
+============================================================

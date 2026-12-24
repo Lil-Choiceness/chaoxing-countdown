@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作业倒计时 · 学习通未交作业截止提醒（Windows / Android）</title>
+<meta name="description" content="作业倒计时：自动读取学习通已加入课程的未交作业，把最近截止和所有 DDL 放到桌面与手机上一眼看清。只读同步，不代做、不提交。支持 Windows 桌面小组件与 Android App。">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/site.css?v=20261224">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/app-icon.png" alt="作业倒计时">
+      <span>作业倒计时<small>HOMEWORK COUNTDOWN</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#screens">界面</a>
+      <a href="#download">下载</a>
+      <a href="stats.html">数据看板</a>
+      <a href="privacy.html">隐私</a>
+      <a class="nav-cta" href="#download">立即下载</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><i></i> 大学生创新创业项目 · 三创赛参赛作品</span>
+          <h1>别让 DDL<br><span class="grad">悄悄溜走。</span></h1>
+          <p class="lead">
+            <b>作业倒计时</b>自动读取你学习通里已加入课程的未交作业，把「最近截止」和所有 DDL 放到桌面与手机上一眼看清。
+            只读同步，不代做、不提交、不修改学习通数据。
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#download">下载 Windows 版</a>
+            <a class="btn ghost" href="#download" data-android-scroll>下载 Android 版</a>
+            <a class="btn ghost" href="stats.html">查看实时数据</a>
+          </div>
+          <p class="micro">Windows 单文件 exe · Android APK · 免费使用 · <span data-team-line>校园团队作品</span></p>
+        </div>
+        <div class="hero-shot">
+          <span class="glow"></span>
+          <img class="hero-window" src="assets/img/shot-demo.png" alt="作业倒计时桌面小组件（演示数据界面）" loading="eager">
+        </div>
+      </div>
+
+      <!-- 实时数字 -->
+      <div class="stat-strip" aria-label="实时数据">
+        <div class="stat-pill">
+          <div class="num" data-stat="downloads">—</div>
+          <div class="lab">累计下载量（按日去重）</div>
+          <div class="hint">来自公开下载接口，实时更新</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" data-stat="installs">—</div>
+          <div class="lab">安装用户（独立安装）</div>
+          <div class="hint">匿名安装统计，可在设置中关闭</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" data-stat="active_today">—</div>
+          <div class="lab">今日活跃</div>
+          <div class="hint">今日启动过的安装数</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" data-stat="pageviews">—</div>
+          <div class="lab">落地页访问人数</div>
+          <div class="hint">按日去重，不含爬虫过滤</div>
+        </div>
+      </div>
+      <p class="micro" data-stats-note style="margin-top:10px">实时数据加载中… 全部口径与原始 JSON 见 <a href="stats.html">数据看板</a>，数据可公开核验。</p>
+    </div>
+  </section>
+
+  <!-- ================= 功能 ================= -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">WHY IT MATTERS</div>
+          <h2>作业散落在平台里，DDL 却不会等你</h2>
+          <p>学习通的作业分散在不同课程、不同页面；我们把它变成桌面与手机上一眼可见的倒计时，减少「忘了交」的遗憾。</p>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">⏱</div>
+          <h3>最近截止，一眼看清</h3>
+          <p>大号倒计时显示离你最近的 DDL；按 6 小时 / 24 小时 / 3 天自动变色，紧迫程度不用算。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">📋</div>
+          <h3>多个 DDL 也不乱</h3>
+          <p>全部未交作业按截止时间排序，未来 → 已过期 → 截止未知；鼠标滚轮 / 触控板平滑滚动，再多也看得完。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🪟</div>
+          <h3>真正的桌面小组件</h3>
+          <p>永远在普通窗口之后、壁纸之上，不抢焦点；贴边自动收进屏幕内，多显示器也不越界。毛玻璃卡片 + 内置 MiSans 字体。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🔐</div>
+          <h3>扫码 / 密码登录</h3>
+          <p>学习通 App 扫码或账号密码登录；登录态仅保存在本机，退出登录即清除。不进后台、不碰课程内容。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">📦</div>
+          <h3>Windows 单文件 exe</h3>
+          <p>一个 exe 双击即用，内置 MiSans 字体与许可，无需安装 Python 或字体；支持托盘折叠、单实例、开机自启。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🤖</div>
+          <h3>Android 原生 App</h3>
+          <p>独立开发的安卓客户端（Kotlin + Jetpack Compose），支持学习通作业同步与提醒，把 DDL 装进口袋。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 界面 ================= -->
+  <section class="block" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">LOOK &amp; FEEL</div>
+          <h2>像 macOS 小组件一样安静地待在桌面</h2>
+          <p>以下是 Windows 版真实运行截图（数据来自真实学习通账号，已隐去敏感信息；界面为演示/真实数据混排）。</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="shot wide">
+          <img src="assets/img/shot-scroll.png" alt="多 DDL 滚动列表" loading="lazy">
+          <figcaption>多 DDL 滚动：未来 → 已过期 → 截止未知自动排序，触控板/滚轮都顺手。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/shot-real.png" alt="真实扫描结果" loading="lazy">
+          <figcaption>真实扫描结果：最近截止 + 作业列表 + 状态。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/shot-header.png" alt="悬停工具条" loading="lazy">
+          <figcaption>悬停工具条：刷新 / 设置 / 折叠托盘 / 迷你 / 退出。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/shot-mini.png" alt="迷你模式" loading="lazy">
+          <figcaption>迷你模式：只留最近一个 DDL，不占地方。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 下载 ================= -->
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">DOWNLOAD</div>
+          <h2>现在就把下一个 DDL 放到桌面</h2>
+          <p>免费使用。下载与安装数据均为真实统计，口径公开；如有安装/使用问题，欢迎在 GitHub Issues 反馈。</p>
+        </div>
+      </div>
+      <div class="dl-grid">
+        <!-- Windows -->
+        <div class="dl-card">
+          <div class="dl-head">
+            <img src="assets/img/app-icon.png" alt="Windows">
+            <div>
+              <div class="name">Windows 桌面版</div>
+              <div class="sub">单文件 exe · 双击即用 · 内置 MiSans 字体</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <span>版本 <b data-cfg="windows.version">—</b></span>
+            <span>大小 <b data-cfg="windows.size">—</b></span>
+            <span><b data-cfg="windows.requirement">Windows 10 2004 / 11（64 位）</b></span>
+          </div>
+          <p class="dl-desc" data-cfg="windows.note">单文件 exe，内置 MiSans 字体与许可文档；下载后双击即可运行，无需安装。</p>
+          <div class="dl-actions">
+            <a class="btn primary" href="/api/dl?platform=windows&amp;ch=direct" data-dl="windows">下载 Windows 版</a>
+            <a class="btn ghost small" href="#faq">安装遇到问题？</a>
+          </div>
+          <div class="dl-note" data-win-sha-row>
+            <span class="ok-dot"></span>SHA256：<span class="sha" data-cfg="windows.sha256">—</span>
+            <button class="btn ghost small" type="button" data-copy-sha="windows" style="margin-left:8px;padding:3px 8px;font-size:11px">复制</button>
+          </div>
+          <div class="dl-note">Windows 首次运行如出现 SmartScreen 提示：点「更多信息 → 仍要运行」。详见 <a href="#faq">FAQ</a>。</div>
+        </div>
+        <!-- Android -->
+        <div class="dl-card">
+          <div class="dl-head">
+            <img src="assets/img/android-icon.png" alt="Android">
+            <div>
+              <div class="name">Android 版</div>
+              <div class="sub">原生 App（Kotlin + Compose）· APK 直接安装</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <span>版本 <b data-cfg="android.version">—</b></span>
+            <span>大小 <b data-cfg="android.size">—</b></span>
+            <span><b data-cfg="android.requirement">Android 8.0+</b></span>
+          </div>
+          <p class="dl-desc" data-cfg="android.note">原生 Android 客户端（Kotlin + Jetpack Compose），支持学习通同步、作业提醒。</p>
+          <div class="dl-actions">
+            <a class="btn primary" href="/api/dl?platform=android&amp;ch=direct" data-dl="android">下载 Android 版（APK）</a>
+            <a class="btn ghost small" href="#faq">安卓安装说明</a>
+          </div>
+          <div class="dl-note" data-android-sha-row>
+            <span class="ok-dot"></span>SHA256：<span class="sha" data-cfg="android.sha256">—</span>
+            <button class="btn ghost small" type="button" data-copy-sha="android" style="margin-left:8px;padding:3px 8px;font-size:11px">复制</button>
+          </div>
+          <div class="dl-note">若手机提示「未知来源应用」：设置 → 安全 → 允许来自此来源的应用；安装包由团队直接提供，不含广告与第三方 SDK 统计插件。</div>
+        </div>
+      </div>
+      <div class="banner">
+        <span data-channel-wrap style="display:none">当前渠道：<b data-channel>—</b> · </span>
+        每次下载都会通过公开统计接口记录（按日去重、不保存原始 IP）。数据口径与实时结果见 <a href="stats.html">数据看板</a>，
+        收集范围与关闭方式见 <a href="privacy.html">隐私说明</a>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 数据 ================= -->
+  <section class="block" id="data">
+    <div class="wrap">
+      <div class="data-band">
+        <div>
+          <div class="sec-tag" style="margin-bottom:6px">OPEN DATA · 可公开核验</div>
+          <div class="nums">
+            <div><b data-stat="downloads">—</b><span>累计下载（去重）</span></div>
+            <div><b data-stat="downloads_win">—</b><span>Windows 下载</span></div>
+            <div><b data-stat="downloads_android">—</b><span>Android 下载</span></div>
+            <div><b data-stat="installs">—</b><span>独立安装用户</span></div>
+            <div><b data-stat="active_7d">—</b><span>7 日活跃</span></div>
+          </div>
+          <p class="micro" style="margin:12px 0 0" data-updated>数据加载中…</p>
+        </div>
+        <div class="data-links">
+          <a class="btn primary" href="stats.html">查看数据看板</a>
+          <a class="btn ghost" href="/api/stats" target="_blank" rel="noopener">原始 JSON</a>
+          <a class="btn ghost" href="privacy.html">隐私说明</a>
+        </div>
+      </div>
+      <p class="micro" style="margin-top:12px">
+        数据说明：下载量按 IP+UA+平台+渠道 每日去重（校园网多人共用出口 IP 时可能少于实际人数）；安装量来自软件首次启动的匿名安装统计（可在设置中关闭）；页面访问按日去重。
+        我们不做刷量、不买量，统计接口与源码公开，欢迎核验。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 原理 & 隐私 ================= -->
+  <section class="block" id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">PRIVACY BY DESIGN</div>
+          <h2>只读同步，数据留在本机</h2>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">👀</div>
+          <h3>只读学习通</h3>
+          <p>只读取你已加入课程的作业列表与截止时间；不提交、不修改、不代做，也不会触碰成绩、考试等数据。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">💾</div>
+          <h3>登录态只在本机</h3>
+          <p>学习通 cookie 与会话只保存在你自己的电脑/手机本地；退出登录即清除。项目服务器不接收账号、密码或课程内容。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">📈</div>
+          <h3>匿名统计，可关闭</h3>
+          <p>只上报随机安装 ID、版本、平台与安装/活跃事件；首次启动会说明并征求同意，设置里可随时关闭。</p>
+        </div>
+      </div>
+      <div class="banner">
+        <a href="privacy.html">查看完整隐私说明 →</a> · 统计口径与原始数据：<a href="stats.html">数据看板</a> · 开源代码：<a href="https://github.com/YOUR_GITHUB/chaoxing-countdown" data-link="repo" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">FAQ</div>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>软件收费吗？会收集我的学习通账号密码吗？</summary>
+          <div class="a">免费使用。账号密码/扫码登录信息只保存在你本机（Windows 使用系统加密存储或本地 cookie；Android 使用本地存储），不会上传到我们的服务器。唯一上报的是匿名统计：随机安装 ID、版本、平台、安装/活跃事件与下载渠道，可在设置中关闭。</div>
+        </details>
+        <details>
+          <summary>Windows 提示「Windows 已保护你的电脑」/ 杀毒软件报警怎么办？</summary>
+          <div class="a">这是未购买代码签名证书的个人项目常见提示。点击「更多信息 → 仍要运行」即可；如杀毒软件误报，可选择信任/恢复。单文件 exe 内置了运行依赖与字体，不需要联网安装其他组件；你也可以从 GitHub 仓库查看源码与构建脚本后自行构建。</div>
+        </details>
+        <details>
+          <summary>Android 安装包安装时提示「未知来源」或风险提示？</summary>
+          <div class="a">Android 8.0+ 安装第三方 APK 需要在系统设置中允许当前浏览器/文件管理器「安装未知应用」。APK 由项目团队直接构建提供，包名 <code>com.sunaolong.chaoxingcountdown</code>，版本 0.2.0；可对照页面 SHA256 校验。</div>
+        </details>
+        <details>
+          <summary>为什么桌面小组件会被其他窗口挡住？</summary>
+          <div class="a">这是「桌面层」设计：它永远位于普通窗口之后、壁纸之上，避免遮挡你的学习和工作。最小化其他窗口即可看到它；也可以在设置里切换为「置顶浮动」。</div>
+        </details>
+        <details>
+          <summary>扫码登录没反应 / 扫完没登上？</summary>
+          <div class="a">请使用最新版本（Windows 1.2.0 已修复扫码按钮点击问题）；确保学习通 App 已登录、手机与电脑网络正常，二维码有效期约 150 秒，过期点「刷新二维码」。登录成功后会自动拉取作业。</div>
+        </details>
+        <details>
+          <summary>数据看板上的数字怎么统计？会不会重复/造假？</summary>
+          <div class="a">下载量按「IP+UA+平台+渠道+日期」去重；安装量按匿名安装 ID 去重，活跃按天去重；访问人数按 IP+UA+渠道+日去重。原始数据存于 EdgeOne Pages KV，聚合接口 <code>/api/stats</code> 公开可查；代码同样开源。我们不做任何刷量，也欢迎用公开接口自行复核。校园网多人共用出口 IP 时，去重口径可能偏保守。</div>
+        </details>
+        <details>
+          <summary>如何关闭匿名统计 / 卸载软件？</summary>
+          <div class="a">Windows：设置 → 其他 → 关闭「匿名使用统计」，立即停止上报；关闭退出程序后删除 exe 即可（数据默认在 exe 同目录 data 或 <code>%LOCALAPPDATA%\ChaoxingCountdown\data</code>）。Android：设置中关闭统计后卸载 App。隐私细节见 <a href="privacy.html">隐私说明</a>。</div>
+        </details>
+        <details>
+          <summary>支持 Mac / iOS 吗？</summary>
+          <div class="a">目前正式提供 Windows 桌面版与 Android 版；macOS 版已有移植交接文档，iOS 暂未提供。欢迎在 GitHub Issues 里提出需求。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div><b>作业倒计时</b> · 学习通未交作业截止提醒（三创赛参赛项目展示）</div>
+      <div style="margin-top:6px" data-team-line></div>
+      <div style="margin-top:6px">统计由腾讯云 EdgeOne Pages + KV 提供；数据为真实运行统计，可公开核验。</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown" data-link="repo" target="_blank" rel="noopener">GitHub 源码</a>
+      <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown/issues" data-link="issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="stats.html">数据看板</a>
+      <a href="privacy.html">隐私说明</a>
+      <a href="/api/health" target="_blank" rel="noopener">服务状态</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:18px;font-size:11.5px;color:#5c6786">
+    本项目仅用于个人时间提醒，请遵守学习通平台使用条款；请勿用于任何违规用途。MiSans 字体版权归小米所有，仅随程序用于界面显示。
+  </div>
+</footer>
+
+<script src="assets/config.js?v=20261224"></script>
+<script src="assets/site.js?v=20261224"></script>
+</body>
+</html>

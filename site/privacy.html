@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私说明 · 作业倒计时</title>
+<meta name="description" content="作业倒计时隐私说明：收集哪些匿名统计、明确不收集哪些学习数据、如何关闭与删除。">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/site.css?v=20261224">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/app-icon.png" alt="作业倒计时">
+      <span>作业倒计时<small>PRIVACY</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="index.html#download">下载</a>
+      <a href="stats.html">数据看板</a>
+      <a href="privacy.html">隐私</a>
+      <a class="nav-cta" href="index.html#download">立即下载</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <h1>隐私说明</h1>
+  <p class="updated">生效日期：2026-12-24 · 适用于「作业倒计时」Windows 版（1.2.0 起）、Android 版及项目官网。</p>
+
+  <div class="card">
+    <p style="margin-top:0"><b>一句话版本：</b>你的学习通账号、密码、cookie、课程和作业内容只留在你自己的设备上，我们看不到；我们只统计「有多少人下载、安装、使用」，且只使用随机 ID 与匿名事件，首次启动时会明确告诉你并征求同意，随时可关闭。</p>
+  </div>
+
+  <h2>1. 我们会收集什么</h2>
+  <p>为了统计真实的下载量、安装量与活跃度（用于项目改进、答辩与竞赛材料展示），软件会发送以下<strong>匿名</strong>信息：</p>
+  <ul>
+    <li><b>随机安装 ID</b>：安装/首次启动时在本机随机生成的 32 位十六进制字符串，不含手机号、学号、姓名、设备序列号或广告标识。</li>
+    <li><b>事件类型</b>：<code>install</code>（首次安装启用）与 <code>active</code>（每日首次启动，每天最多一次）。</li>
+    <li><b>软件版本与平台</b>：例如 <code>1.2.0</code> / <code>windows</code>、<code>0.2.0</code> / <code>android</code>。</li>
+    <li><b>渠道来源</b>（仅当从落地页渠道链接进入时）：如 <code>wechat_group</code>、<code>campus</code>，用于了解推广效果，不含个人信息。</li>
+    <li><b>下载/访问的去重哈希</b>：当你点击下载或访问官网时，服务器会读取 IP 与 User-Agent，仅用于计算「同一天同一访客」的去重哈希；原始 IP、User-Agent 不写入数据库。服务器只保存加盐哈希后的事件键。校园网多人共用出口 IP 时，去重结果可能偏保守。</li>
+  </ul>
+  <p>服务端只保存：安装 ID 的加盐哈希、下载/访问的当日去重哈希、事件时间（精确到日）、版本、平台、渠道。我们<strong>不保存</strong>原始安装 ID、原始 IP、原始 User-Agent。</p>
+
+  <h2>2. 我们明确不收集什么</h2>
+  <div class="tag-list">
+    <span class="tag red">学习通账号 / 密码</span>
+    <span class="tag red">学习通 cookie / 登录态</span>
+    <span class="tag red">课程列表 / 作业内容 / 成绩</span>
+    <span class="tag red">姓名 / 学号 / 手机号</span>
+    <span class="tag red">位置 / 通讯录 / 剪贴板 / 文件</span>
+    <span class="tag red">广告标识 / 其他 App 使用记录</span>
+  </div>
+  <p>学习通登录信息（账号密码或扫码登录 cookie）只保存在你本机：Windows 使用系统加密存储或本地会话文件，Android 使用应用本地存储；我们不上传、不读取、不出售。软件对学习通只做只读查询（课程、作业、截止时间），不提交作业、不修改任何学习通数据。</p>
+
+  <h2>3. 统计如何开启与关闭</h2>
+  <ul>
+    <li><b>首次启动</b>：会弹出一次「匿名使用统计说明」：<b>「同意并开启」</b>或<b>「暂不开启」</b>，不会反复询问。</li>
+    <li><b>随时关闭</b>：Windows 1.2.0 起，进入 设置 → 其他 → 关闭「匿名使用统计」，立即停止上报；Android 版在客户端设置中提供同项开关。</li>
+    <li><b>关闭后</b>：不再发送安装/活跃事件；已经产生的匿名计数无法从聚合数据中单独剔除，但不再更新。</li>
+    <li><b>删除本地数据</b>：删除本机 <code>data/telemetry.json</code>（或卸载重装）会生成新的安装 ID，相当于新安装；不会影响你的学习通账号。</li>
+  </ul>
+
+  <h2>4. 数据用途</h2>
+  <ul>
+    <li>统计下载量、安装量、独立用户与活跃度，改进产品体验；</li>
+    <li>在项目文档、答辩与竞赛材料中展示真实的运行与使用数据（仅聚合数字与趋势，不展示个人）；</li>
+    <li>分析推广渠道效果（如校园推广 vs 社群分享）；</li>
+    <li>不用于广告画像、不向第三方出售或共享，除非法律法规另有要求。</li>
+  </ul>
+
+  <h2>5. 数据存储与安全</h2>
+  <ul>
+    <li>统计事件存储于 <b>腾讯云 EdgeOne Pages KV</b>（国内节点），由本项目团队管理；我们只访问聚合数据与必要的排障信息。</li>
+    <li>统计接口（<code>/api/telemetry</code>、<code>/api/dl</code>、<code>/api/pageview</code>）均通过 HTTPS 传输；安装 ID 与去重信息使用加盐哈希，盐值保存在服务端环境变量。</li>
+    <li>任何公开统计页面（如 <a href="stats.html">数据看板</a>）只展示聚合数字（总数、按日、按平台、按渠道），不展示单个安装 ID 或单个访客信息。</li>
+    <li>由于匿名统计机制，我们无法根据安装 ID 反查具体个人，也无法响应「删除某个匿名计数」的请求；如需停止上报，请在客户端关闭统计并卸载。</li>
+  </ul>
+
+  <h2>6. 第三方</h2>
+  <ul>
+    <li><b>腾讯云 EdgeOne Pages + KV</b>：站点托管与统计存储服务提供方，受腾讯云服务协议约束；</li>
+    <li><b>GitHub</b>：开源代码、项目说明与问题反馈（Issues）托管平台；访问 GitHub 受 GitHub 隐私政策约束；</li>
+    <li><b>学习通（超星）</b>：本软件通过其公开网页接口读取你账号下的作业信息；登录与使用同时受学习通平台规则约束，请遵守平台使用条款。</li>
+    <li>本项目未集成任何第三方广告 SDK 或统计 SDK；Windows 客户端仅调用本项目的统计接口（可在设置中关闭）。</li>
+  </ul>
+
+  <h2>7. 未成年人</h2>
+  <p>本项目面向在校大学生；若你未满 18 周岁，请在监护人指导下使用。若学校/指导教师对统计另有要求，我们会按要求调整并更新本说明。</p>
+
+  <h2>8. 变更与联系</h2>
+  <p>本说明如有更新，会修改本页顶部的生效日期并在项目仓库中保留历史。对隐私或数据有疑问，请通过 <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown/issues" data-link="issues" target="_blank" rel="noopener">GitHub Issues</a> 联系团队。</p>
+
+  <div class="card">
+    <p style="margin:0">相关链接：<a href="stats.html">公开数据看板</a> · <a href="index.html#download">下载软件</a> · <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown" data-link="repo" target="_blank" rel="noopener">开源代码仓库</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>作业倒计时</b> · 隐私说明</div>
+    <div class="links">
+      <a href="index.html">首页</a>
+      <a href="stats.html">数据看板</a>
+      <a href="https://github.com/YOUR_GITHUB/chaoxing-countdown" data-link="repo" target="_blank" rel="noopener">GitHub 源码</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=20261224"></script>
+<script>
+  document.querySelectorAll("[data-link]").forEach(function (el) {
+    var k = el.getAttribute("data-link");
+    if (k === "repo" && window.SITE_CONFIG && window.SITE_CONFIG.repoUrl) el.href = window.SITE_CONFIG.repoUrl;
+    if (k === "issues" && window.SITE_CONFIG && window.SITE_CONFIG.issuesUrl) el.href = window.SITE_CONFIG.issuesUrl;
+  });
+</script>
+</body>
+</html>
