@@ -106,6 +106,11 @@ node growth\tools\mock_server.mjs --port 8787
    git push -u origin main
    ```
    > 若还没有 Git，也可以先用 GitHub 网页上传，但 42MB exe + 8MB APK 网页上传很慢，建议装 Git。
+   > 本机已经准备好一份便携 Git（`.tools\git\cmd\git.exe`，不提交到仓库）；也可以直接运行一键脚本：
+   > ```powershell
+   > powershell -NoProfile -ExecutionPolicy Bypass -File scripts\push_github.ps1 -RepoUrl https://github.com/<你的用户名>/chaoxing-countdown.git
+   > ```
+   > 脚本会自动 add/commit 并把当前 `main` 推到你的仓库；首次推送会弹出 GitHub 登录/授权窗口。
 4. 把 `site/assets/config.js` 里的 `YOUR_GITHUB` 换成你的 GitHub 用户名，`team` / `school` 填团队/学校信息（可稍后补）。
 
 ### 步骤 1：创建 EdgeOne Pages 项目
