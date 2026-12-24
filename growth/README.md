@@ -2,7 +2,7 @@
 
 > **当前线上地址**：<https://chaoxing-countdown.pages.dev>  
 > **公开仓库**：<https://github.com/Lil-Choiceness/chaoxing-countdown>  
-> **当前状态**：官网、数据看板、隐私说明、下载/安装/活跃/访问统计、Windows v1.2.0、Android APK 0.2.0 均已上线；KV 已清空测试数据，真实统计从 0 开始。
+> **当前状态**：官网、数据看板、隐私说明、下载/安装/活跃/访问统计、Windows v1.2.0、Android APK 0.2.0 均已上线；上线前的 KV 测试数据已清空，之后看板上的数字均来自真实使用（含团队自测；当前已有少量真实下载/安装记录）。
 
 ---
 

@@ -1,4 +1,4 @@
-// 站点配置：部署前请把 YOUR_GITHUB 等占位符替换成真实信息。
+// 站点配置：部署前请把 Lil-Choiceness 等占位符替换成真实信息。
 // 这个文件也会随仓库公开；不要在这里写任何密钥。
 window.SITE_CONFIG = {
   projectName: "作业倒计时",
