@@ -14,6 +14,22 @@ export const DOWNLOADS = {
   android: "/downloads/chaoxing-countdown-android.apk",
 };
 
+/**
+ * 实际下载跳转目标：优先使用项目环境变量（例如 Windows exe 超过 EdgeOne 单文件 25MB 限制时，
+ * 把 exe 放到腾讯云 COS，并设置 WIN_DOWNLOAD_URL 为 COS 对象地址；APK 仍在 site/downloads/）。
+ */
+export function downloadTarget(platform, env) {
+  try {
+    if (env) {
+      if (platform === "win" && env.WIN_DOWNLOAD_URL) return String(env.WIN_DOWNLOAD_URL);
+      if (platform === "android" && env.ANDROID_DOWNLOAD_URL) return String(env.ANDROID_DOWNLOAD_URL);
+    }
+  } catch (e) {
+    /* ignore */
+  }
+  return DOWNLOADS[platform] || "";
+}
+
 export const METRIC_DEFINITIONS = {
   downloads: "下载量（按日去重）：下载接口的独立请求数；同一 IP+UA+平台+渠道 同一天只计 1 次",
   download_requests: "下载请求数：下载接口被调用的总次数（含同设备重复点击），仅作参考",
@@ -130,7 +146,8 @@ export function clientIp(request) {
     /* ignore */
   }
   try {
-    for (const name of ["eo-client-ip", "x-forwarded-for", "x-real-ip", "cf-connecting-ip"]) {
+    // 优先取 Cloudflare 的客户端 IP 头（Cloudflare Pages / Workers）；EdgeOne 由 request.eo.clientIp 提供。
+    for (const name of ["cf-connecting-ip", "eo-client-ip", "x-forwarded-for", "x-real-ip"]) {
       const v = request && request.headers ? request.headers.get(name) : "";
       if (v) return String(v).split(",")[0].trim();
     }
@@ -189,7 +206,10 @@ export async function listKeys(kv, prefix = "", maxPages = 120) {
       break;
     }
     const pageKeys = Array.isArray(res && res.keys) ? res.keys : [];
-    const names = pageKeys.map((item) => (typeof item === "string" ? item : item && item.key)).filter(Boolean);
+    // EdgeOne KV: {key}；Cloudflare KV: {name}；两种都兼容
+    const names = pageKeys
+      .map((item) => (typeof item === "string" ? item : item && (item.name || item.key)))
+      .filter(Boolean);
     let added = 0;
     for (const name of names) {
       if (!seen.has(name)) {
@@ -198,7 +218,8 @@ export async function listKeys(kv, prefix = "", maxPages = 120) {
         added += 1;
       }
     }
-    if (!names.length || (res && res.complete)) break;
+    // EdgeOne: complete；Cloudflare: list_complete
+    if (!names.length || (res && (res.complete || res.list_complete))) break;
     if (added === 0) break;
     const next = res && res.cursor ? String(res.cursor) : "";
     cursor = next || names[names.length - 1];

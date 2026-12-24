@@ -45,3 +45,19 @@ deploy/
 
 .deploy_token
 
+
+# Cloudflare 部署（生成目录/本地凭证）
+cf/
+.cf_token
+.cf_account
+
+.cf_email
+
+
+.cf_key
+.cf_salt
+.cf_kv_id
+
+
+.edgeone/
+

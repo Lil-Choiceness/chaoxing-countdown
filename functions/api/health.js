@@ -1,5 +1,5 @@
 // GET /api/health —— 部署自检：KV 是否绑定、下载目标、服务时间
-import { CORS_HEADERS, DOWNLOADS, getKV, json } from "./_lib.js";
+import { CORS_HEADERS, downloadTarget, getKV, json } from "./_lib.js";
 
 export function onRequest({ env }) {
   return handle(env);
@@ -32,7 +32,10 @@ function handle(env) {
     version: 1,
     kv_bound: kv,
     custom_salt: customSalt,
-    download_targets: DOWNLOADS,
+    download_targets: {
+      win: downloadTarget("win", env),
+      android: downloadTarget("android", env),
+    },
     server_time_utc: new Date().toISOString(),
   });
 }

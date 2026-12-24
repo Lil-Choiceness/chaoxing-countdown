@@ -2,8 +2,8 @@
 // 记录下载（写 KV 事件键）后 302 跳转到实际下载文件；即使 KV 未绑定也保证用户能下载。
 import {
   CORS_HEADERS,
-  DOWNLOADS,
   dateKey,
+  downloadTarget,
   getKV,
   json,
   normalizePlatform,
@@ -34,7 +34,7 @@ async function handle(request, env, _isPost) {
   } catch (e) {
     return json({ ok: false, error: "bad_request" }, 400);
   }
-  const target = DOWNLOADS[platform] || "";
+  const target = downloadTarget(platform, env);
   if (!target) return json({ ok: false, error: "unknown_platform" }, 400);
 
   const kv = getKV(env);
