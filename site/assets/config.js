@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   windows: {
     version: "1.2.0",
     size: "42.7 MB",
-    sha256: "E37E1571E01C23157E5CB4D38A9CE4A207A44D7E911F47590080EB81095FEAEE",
+    sha256: "2343ECB7B96D3C2199DDCDA27DBFA88D4CD52EAC573F5D914C529C21CCCD2FC1",
     requirement: "Windows 10 2004 / Windows 11（64 位）",
     file: "chaoxing-countdown-win64.exe",
     note: "单文件 exe，内置 MiSans 字体与许可文档；下载后双击即可运行，无需安装。"

@@ -430,6 +430,28 @@ def _schedule_tray_check(app) -> None:
     app.root.after(2200, phase1)
 
 
+def _ensure_stdio() -> None:
+    """windowed 打包版没有控制台：把 stdout/stderr 指到 data/app.log，避免 print 崩溃并保留排障日志。"""
+    for name in ("stdout", "stderr"):
+        if getattr(sys, name, None) is not None:
+            continue
+        stream = None
+        try:
+            settings_mod.ensure_dirs()
+            stream = open(os.path.join(settings_mod.DATA_DIR, "app.log"), "a",
+                          encoding="utf-8", buffering=1)
+        except Exception:
+            try:
+                stream = open(os.devnull, "w", encoding="utf-8")
+            except Exception:
+                stream = None
+        if stream is not None:
+            try:
+                setattr(sys, name, stream)
+            except Exception:
+                pass
+
+
 def _write_font_check(root, bundled: dict) -> None:
     """隐藏自检：内置字体是否注册成功 + Tk 实际解析到的字体家族（写 font_check.txt）。"""
     import json
@@ -470,6 +492,7 @@ def main(argv=None) -> int:
                            or args.screenshot_qr)
     self_check_mode = bool(getattr(args, "tray_check", False)
                            or getattr(args, "font_check", False))
+    _ensure_stdio()
 
     # 单实例：已在运行时，只给旧实例发「显示窗口」信号（托盘里会弹出），本次退出。
     # 自检（--font-check/--tray-check）是诊断入口，不受运行中的实例影响。

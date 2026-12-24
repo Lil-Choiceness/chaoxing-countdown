@@ -75,6 +75,7 @@ if (-not $SkipBuild) {
         --name "作业倒计时" --icon $IconPath --version-file $VersionFileApp `
         --hidden-import vendor.xuexitong_client --hidden-import core.service `
         --hidden-import pystray --hidden-import pystray._win32 --hidden-import six `
+        --hidden-import ui.consent_dialog --hidden-import ui.qr_dialog --hidden-import ui.settings_dialog --hidden-import ui.tray --hidden-import core.telemetry `
         --add-data "$Root\assets;assets" `
         --add-data "$StageFonts;assets\fonts" `
         --add-data "$StageDocs;assets\docs" `

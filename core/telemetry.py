@@ -49,7 +49,7 @@ def _resource_root() -> Path:
 def _read_config() -> dict:
     path = _resource_root() / "assets" / "analytics.json"
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             raw = json.load(f)
         return raw if isinstance(raw, dict) else {}
     except Exception:

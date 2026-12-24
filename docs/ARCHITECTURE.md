@@ -358,3 +358,46 @@ scripts/install_misans.py   从官方下载 MiSans 并安装到当前用户（�
 - 便携覆盖：预建 exe 同级 `data\` → 自检/设置写入该目录。
 - 单实例、托盘折叠/恢复、主窗 475×700 / 设置窗 525×725 截图、真实二维码、
   FileVersion 1.1.0 + 图标：均 PASS；全量 **187 项测试 OK**。
+
+## 14. 第七阶段：三创赛官网 + 下载/安装/活跃统计（2026-12-24 追加，v1.2.0）
+
+### 14.1 目标与选型
+
+用户参加三创赛（校赛，1 个月内），需要真实、可公开核验的**下载量、安装量、独立用户、活跃与渠道来源**。
+实测本机网络：github.com 可访问，但 GitHub Pages / GitHub Release 资源 / workers.dev / vercel.app 均超时；
+gitee.com、腾讯云、EdgeOne（`*.edgeone.site`）可访问。因此：
+
+- **GitHub 公开仓库**：源码、文档、证据链（不承载落地页与文件下载）；
+- **腾讯云 EdgeOne Pages（免费版）**：托管官网 `site/`、下载文件 `site/downloads/` + EdgeOne Pages Functions（`functions/api/`）+ KV；
+- **Windows 客户端**：`core/telemetry.py` + `ui/consent_dialog.py`，首次启动弹一次匿名统计说明，默认开启、可关闭；
+- **Android**：现有 APK 0.2.0 计入下载量；安装/活跃需按 `growth/android/INTEGRATION.md` 接入 `Telemetry.kt` 后重打 APK。
+
+### 14.2 统计设计（事件键，不读改写）
+
+- 全部事件以「键」写入 KV（键仅字母/数字/下划线），**不做 read-modify-write 计数器**，避免并发丢数；
+- 下载：`d_<日期>_<平台>_<渠道>_<IP+UA+日哈希>`（按日去重）+ `r_..._<随机>`（请求数）；
+- 安装：`i_<平台>_<安装ID哈希>`（value 存版本/渠道/时间）；活跃：`a_<日期>_<平台>_<安装ID哈希>`；
+- 访问：`v_<日期>_<渠道>_<IP+UA+日哈希>`；聚合结果缓存 `z_stats_cache` 25 秒；
+- 不存原始 IP / UA / 安装 ID；哈希加盐（`STATS_SALT`）；公开 `/api/stats`（JSON，可核验）、`/stats.html`（看板，导出 CSV）、`/privacy.html`。
+- 下载/访问去重哈希使用 `request.eo.clientIp`（取不到时回退请求头），盐在服务端环境变量。
+
+### 14.3 客户端匿名统计
+
+- `core/telemetry.py`：随机安装 ID（32 hex）与 `data/telemetry.json` 状态；install 每安装只成功一次、active 每天最多一次；
+  失败下次重试；`report_async` 后台线程；`--telemetry-check` 只输出配置、不联网；配置来自内嵌 `assets/analytics.json`
+  （`landing_url` / `telemetry_url` / `privacy_url`；环境变量可覆盖，供测试）。
+- `ui/consent_dialog.py`：首次启动 450ms 后弹一次「匿名使用统计说明」，三按钮（查看隐私说明 / 暂不开启 / 同意并开启）；
+  同意→`consent=granted` + `telemetry_enabled=True` 并立即上报；拒绝→`consent=declined`、`telemetry_enabled=False`；
+  之后不再弹；设置窗「其他」新增「匿名使用统计」开关；托盘菜单新增「打开官网 / 下载页」。
+- 修复：windowed 打包版 `sys.stdout/stderr` 可能为空 → `app.py` 启动时把空 stdout/stderr 指到 `data/app.log`；
+  同意弹窗打开失败写 `data/consent_error.log` 并安全降级（不依赖 `print(file=None)`）。
+
+### 14.4 验证
+
+- Python：**197 tests OK**（新增 `tests/test_telemetry.py` 10 项：同意/开关/去重/失败重试/异步/配置/自检不发送）；
+- Node：`node --test growth/tools/test_analytics.mjs` 8/8（下载去重、安装去重、活跃/访问、聚合、缓存、分页、KV 缺失、盐值）；
+- 打包验收：`accept_portable.py` 55/55 PASS（v1.2.0 exe；字体/托盘/截图/版本/便携目录）；
+- 端到端：源码 & 打包 exe 首启弹同意 → 点击同意 → 本地 mock `/api/stats` 安装/活跃 +1；
+  `--telemetry-check` 在内嵌 `landing_url` 时 `configured=true`（修复 analytics.json BOM 读取）；
+- 本地预览：`growth/tools/mock_server.mjs` + headless Edge 截图（桌面/手机）；官网文案/看板/隐私页见 `site/`；
+  部署与运营手册见 `growth/README.md` 与 `docs/三创赛数据统计与宣传方案.md`。

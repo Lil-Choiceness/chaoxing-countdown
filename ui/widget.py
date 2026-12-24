@@ -1898,7 +1898,18 @@ class CountdownApp:
             from ui.consent_dialog import TelemetryConsentDialog
             self._consent_dialog = TelemetryConsentDialog(self, on_done=self._on_consent_done)
         except Exception as exc:
-            print(f"[ui] 统计说明窗口打开失败：{exc}", file=sys.stderr)
+            try:
+                from core import settings as settings_mod
+                settings_mod.ensure_dirs()
+                path = os.path.join(settings_mod.DATA_DIR, "consent_error.log")
+                with open(path, "a", encoding="utf-8") as f:
+                    f.write(f"{now_cn()} 统计说明窗口打开失败：{exc!r}\n")
+            except Exception:
+                pass
+            try:
+                print(f"[ui] 统计说明窗口打开失败：{exc}", file=sys.stderr)
+            except Exception:
+                pass
             self._on_consent_done(False)
 
     def _on_consent_done(self, granted: bool) -> None:
